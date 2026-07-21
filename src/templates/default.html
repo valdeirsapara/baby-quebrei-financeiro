@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>{% block title %}Django + Vue{% endblock %}</title>
+    <script src="https://kit.fontawesome.com/36386f3d35.js" crossorigin="anonymous"></script>
+    {% block style %}{% endblock %}
+</head>
+<body>
+    <div id="app" {% if vue %}data-controller="{{ vue }}"{% endif %} v-cloak>
+        {% block content %}{% endblock %}
+    </div>
+
+
+    <script type="text/javascript" src="{% static 'js/app.js' %}"></script>
+    {% block js %}{% endblock %}
+
+    <script>
+        VueApp.mount('{{ vue }}');
+    </script>
+</body>
+</html>

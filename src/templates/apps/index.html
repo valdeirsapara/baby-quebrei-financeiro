@@ -1,0 +1,16 @@
+{% extends 'default.html' %}
+{% load static %}
+
+{% block content %}
+    <h1>[[ message ]]</h1>
+    <p>Contador: [[ count ]]</p>
+    <button @click="increment">Incrementar</button>
+
+    <input type="text" v-model="message" placeholder="Digite uma mensagem">
+
+{% endblock %}
+
+
+{% block js %}
+<script type="text/javascript" src="{% static 'js/apps/IndexController.js' %}"></script>
+{% endblock %}
