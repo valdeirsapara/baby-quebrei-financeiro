@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3f0e7">
+  <title>Baby Quebrei — Gestão financeira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>.closing-preview{font-size:12px;line-height:1.5;color:var(--green);margin:-10px 0 0;padding-left:12px;border-left:2px solid var(--green)}</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Baby Quebrei, início"><span class="brand-mark">BQ</span><span>baby quebrei</span></a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <button class="nav-btn active" data-view="today">Hoje</button>
+      <button class="nav-btn" data-view="month">Mês</button>
+      <button class="nav-btn" data-view="year">Ano</button>
+      <button class="nav-btn" data-view="transactions">Movimentações</button>
+    </nav>
+    <button class="icon-btn" id="settingsBtn" type="button" aria-label="Abrir configurações" title="Configurações">⚙</button>
+  </header>
+
+  <main class="app-shell">
+    <section class="view active" id="todayView" data-view-panel="today">
+      <div class="view-head entrance">
+        <div><p class="eyebrow" id="todayDate">HOJE</p><h1>Seu dinheiro<br><em>até o próximo salário.</em></h1></div>
+        <p class="view-copy" id="todayHeadline">Configure seu ponto de partida para ver uma projeção segura.</p>
+      </div>
+
+      <section class="hero-balance entrance" aria-labelledby="safeBalanceLabel">
+        <div>
+          <p class="dark-label" id="safeBalanceLabel">SALDO SEGURO</p>
+          <p class="hero-value" id="safeBalance">R$ 0,00</p>
+          <p class="hero-note" id="safeBalanceNote">Depois do que ainda precisa acontecer até a próxima renda.</p>
+        </div>
+        <div class="daily-guidance">
+          <span class="guidance-kicker">REFERÊNCIA PARA HOJE</span>
+          <strong id="todayLimit">R$ 0,00</strong>
+          <p id="todayLimitNote">Defina seu orçamento diário.</p>
+        </div>
+      </section>
+
+      <section class="metrics-strip entrance" aria-label="Resumo financeiro de hoje">
+        <div><span>Saldo atual</span><strong id="currentBalance">R$ 0,00</strong></div>
+        <div><span>Gasto hoje</span><strong id="spentToday">R$ 0,00</strong></div>
+        <div><span>Próxima renda</span><strong id="nextIncome">—</strong></div>
+        <div><span>Próximo fechamento</span><strong id="monthEndBalance">R$ 0,00</strong></div>
+      </section>
+
+      <section class="quick-entry">
+        <div class="section-title"><span>01</span><div><h2>Registrar agora</h2><p>Valor e tipo bastam. O restante é opcional.</p></div></div>
+        <form id="quickForm" class="quick-form">
+          <div class="type-switch" role="group" aria-label="Tipo da movimentação">
+            <button class="type-btn active" type="button" data-type="expense">Saída</button>
+            <button class="type-btn" type="button" data-type="income">Entrada</button>
+          </div>
+          <label class="quick-money"><span>R$</span><input id="quickAmount" inputmode="decimal" placeholder="0,00" required aria-label="Valor da movimentação"></label>
+          <label class="field"><span>DESCRIÇÃO <i>OPCIONAL</i></span><input id="quickDescription" maxlength="50" placeholder="Ex.: Mercado"></label>
+          <label class="field"><span>DATA</span><input id="quickDate" type="date" required></label>
+          <button class="primary-btn" type="submit">Registrar <b>+</b></button>
+        </form>
+      </section>
+
+      <section class="timeline-section">
+        <div class="section-title"><span>02</span><div><h2>Próximos movimentos</h2><p>O que mais influencia seu saldo nos próximos dias.</p></div></div>
+        <div id="upcomingList" class="timeline-list"></div>
+      </section>
+    </section>
+
+    <section class="view" id="monthView" data-view-panel="month">
+      <div class="compact-head">
+        <div><p class="eyebrow">VISÃO MENSAL</p><h1 id="monthTitle">Este mês</h1></div>
+        <div class="period-control"><button id="prevMonth" aria-label="Mês anterior">←</button><button id="currentMonth">Hoje</button><button id="nextMonth" aria-label="Próximo mês">→</button></div>
+      </div>
+      <section class="month-summary">
+        <div class="month-main"><span>SALDO PROJETADO NO FIM DO MÊS</span><strong id="monthProjected">R$ 0,00</strong><p id="monthMessage">A projeção será calculada com seus dados.</p></div>
+        <div class="month-numbers">
+          <p><span>Entradas</span><strong id="monthIncome">R$ 0,00</strong></p>
+          <p><span>Despesas conhecidas</span><strong id="monthKnownExpenses">R$ 0,00</strong></p>
+          <p><span>Orçamento cotidiano</span><strong id="monthDailyBudget">R$ 0,00</strong></p>
+          <p><span>Média realizada por dia</span><strong id="monthAverage">R$ 0,00</strong></p>
+        </div>
+      </section>
+      <section class="calendar-section">
+        <div class="calendar-week"><span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span></div>
+        <div id="monthCalendar" class="calendar-grid"></div>
+      </section>
+    </section>
+
+    <section class="view" id="yearView" data-view-panel="year">
+      <div class="compact-head">
+        <div><p class="eyebrow">PROJEÇÃO ANUAL</p><h1 id="yearTitle">Seu ano em uma linha.</h1></div>
+        <label class="year-select"><span>ANO</span><select id="yearSelect"></select></label>
+      </div>
+      <section class="year-hero">
+        <div><span>MENOR SALDO PROJETADO</span><strong id="yearLowest">R$ 0,00</strong><p id="yearLowestDate">—</p></div>
+        <div class="risk-message"><span id="riskDot"></span><p id="yearRisk">Adicione seus dados para calcular os períodos de risco.</p></div>
+      </section>
+      <section class="chart-section">
+        <div class="chart-head"><h2>Saldo ao longo do ano</h2><div class="legend"><span><i class="realized"></i>Realizado</span><span><i class="projected"></i>Projetado</span><span><i class="risk"></i>Abaixo de zero</span></div></div>
+        <div class="chart-wrap"><svg id="yearChart" viewBox="0 0 1200 390" role="img" aria-label="Gráfico da projeção diária do saldo"></svg><div id="chartTooltip" class="chart-tooltip"></div></div>
+      </section>
+      <section class="month-table-section"><div class="section-title"><span>12</span><div><h2>Fechamento por mês</h2><p>Entradas, saídas e saldo final projetado.</p></div></div><div id="yearMonthTable" class="year-month-table"></div></section>
+    </section>
+
+    <section class="view" id="transactionsView" data-view-panel="transactions">
+      <div class="compact-head"><div><p class="eyebrow">HISTÓRICO</p><h1>Movimentações</h1></div><button class="primary-btn small" id="openRecurringBtn">+ Nova recorrência</button></div>
+      <div class="filters"><input id="transactionSearch" type="search" placeholder="Buscar descrição"><select id="transactionTypeFilter"><option value="all">Todas</option><option value="expense">Saídas</option><option value="income">Entradas</option></select></div>
+      <div id="transactionsList" class="transactions-list"></div>
+      <section class="recurring-section"><div class="section-title"><span>↻</span><div><h2>Recorrências</h2><p>Entradas e despesas geradas automaticamente todos os meses.</p></div></div><div id="recurringList" class="recurring-list"></div></section>
+    </section>
+  </main>
+
+  <aside class="drawer" id="settingsDrawer" aria-hidden="true">
+    <div class="drawer-head"><div><p class="eyebrow">BASE DO PLANEJAMENTO</p><h2>Configurações</h2></div><button class="close-btn" data-close="settingsDrawer" aria-label="Fechar">×</button></div>
+    <form id="settingsForm" class="drawer-form">
+      <label class="field"><span>SALDO DISPONÍVEL HOJE</span><input id="settingBalance" aria-label="Saldo disponível hoje" inputmode="decimal" placeholder="0,00"></label>
+      <label class="field"><span>ORÇAMENTO DIÁRIO</span><input id="settingDailyBudget" aria-label="Orçamento diário" inputmode="decimal" placeholder="0,00"></label>
+      <label class="field"><span>RESERVA MÍNIMA</span><input id="settingReserve" aria-label="Reserva mínima" inputmode="decimal" placeholder="0,00"></label>
+      <label class="field"><span>DIA DE FECHAMENTO DO MÊS</span><input id="settingClosingDay" aria-label="Dia de fechamento do mês" type="number" min="1" max="31" placeholder="31"></label>
+      <p class="closing-preview" id="closingPreview"></p>
+      <p class="form-hint">O orçamento diário é reservado para os dias futuros, além das despesas fixas conhecidas.</p>
+      <button class="primary-btn" type="submit">Salvar configurações</button>
+    </form>
+    <div class="data-actions"><h3>Seus dados</h3><p>As informações ficam somente neste navegador.</p><button id="exportBtn">Exportar backup</button><label class="import-label">Importar backup<input id="importInput" type="file" accept="application/json"></label><button class="danger-btn" id="resetBtn" type="button">Apagar tudo</button></div>
+  </aside>
+
+  <aside class="drawer" id="recurringDrawer" aria-hidden="true">
+    <div class="drawer-head"><div><p class="eyebrow">MOVIMENTO AUTOMÁTICO</p><h2>Nova recorrência</h2></div><button class="close-btn" data-close="recurringDrawer" aria-label="Fechar">×</button></div>
+    <form id="recurringForm" class="drawer-form">
+      <label class="field"><span>TIPO</span><select id="recurringType" aria-label="Tipo da recorrência"><option value="expense">Saída</option><option value="income">Entrada</option></select></label>
+      <label class="field"><span>DESCRIÇÃO</span><input id="recurringDescription" aria-label="Descrição da recorrência" required maxlength="50" placeholder="Ex.: Salário"></label>
+      <label class="field"><span>VALOR</span><input id="recurringAmount" aria-label="Valor da recorrência" required inputmode="decimal" placeholder="0,00"></label>
+      <label class="field"><span>DIA DO MÊS</span><input id="recurringDay" aria-label="Dia da recorrência" required type="number" min="1" max="31" placeholder="25"></label>
+      <label class="field"><span>COMEÇA EM</span><input id="recurringStart" aria-label="Mês inicial da recorrência" required type="month"></label>
+      <button class="primary-btn" type="submit">Criar recorrência</button>
+    </form>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
